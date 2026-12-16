@@ -1928,6 +1928,32 @@ html{ font-size:17.5px; }
   .telbtn:active{ transform:none; }
 }
 
+/* =========================================================
+   2026-12-16　ページのいちばん上に、実際の写真を1枚
+   老健ページと同じ形です。緑の帯の下に、少し重ねて置いています。
+   写真を差し替えるときは、tsusho-hero.jpg を同じ名前で上書きしてください。
+   このかたまりを消せば、写真のない元の形に戻ります。
+   ========================================================= */
+.pagephoto{
+  position:relative; z-index:2;
+  margin-top:-40px; padding:0 24px;
+}
+.pagephoto figure{ margin:0; }
+.pagephoto img{
+  width:100%; height:auto; display:block;
+  aspect-ratio:2.35 / 1; object-fit:cover; object-position:50% 58%;
+  border-radius:18px; box-shadow:0 10px 30px rgba(31,39,35,.14);
+  background:#eceae3;
+}
+/* 写真のすぐ下の節は、余白をすこしつめます */
+.pagephoto + .section{ padding-top:56px; }
+
+@media (max-width:760px){
+  .pagephoto{ margin-top:-28px; padding:0 20px; }
+  .pagephoto img{ aspect-ratio:3 / 2; object-position:50% 50%; border-radius:14px; }
+  .pagephoto + .section{ padding-top:40px; }
+}
+
 </style>
 </head>
 
@@ -2041,6 +2067,19 @@ html{ font-size:17.5px; }
 
   <div class="wrap">
     <h1>通所リハビリテーション<span class="badge">送迎あり</span></h1>
+  </div>
+</div>
+
+<!-- ページの顔になる写真（2026-12-16 追加）
+     通所リハのパンフレットから取り出した、実際の体操の写真です。
+     もっと大きい元データがあれば、同じ tsusho-hero.jpg という名前で上書きしてください。 -->
+<div class="pagephoto">
+  <div class="wrap">
+    <figure>
+      <img src="tsusho-hero.jpg"
+           alt="食堂でみなさんといっしょに体操をしているところ"
+           width="966" height="644">
+    </figure>
   </div>
 </div>
 

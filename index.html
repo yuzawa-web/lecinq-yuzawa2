@@ -2046,7 +2046,187 @@ body > .fv{ background:var(--ine5); }
   .slider__track{ scroll-behavior:auto; }
 }
 
+/* =========================================================
+   「くわしく見る」を、押せるボタンらしく（2026-11-25）
+   ・うすい緑の面と枠をつけて、ひと目でボタンと分かるようにしました
+   ・右の「＋」を丸いバッジにして、ゆっくり光る動きをつけています
+   ・押すと「＋」がくるりと回って消え、中身がふわっと出てきます
+   ・端末が「動きを減らす」設定のときは、動きを止めます
+   このかたまりだけ消せば、元の見た目に戻ります。
+   ========================================================= */
+.more{
+  margin-top:14px;
+  border:0; background:transparent; overflow:visible;
+}
 
+.more__head{
+  position:relative;
+  gap:10px;
+  padding:14px 14px 14px 18px;
+  min-height:58px;
+  font-size:.96rem;
+  color:var(--accent-dark);
+  background:var(--accent-pale);
+  border:1.5px solid rgba(43,97,81,.30);
+  border-radius:12px;
+  box-shadow:0 1px 2px rgba(31,39,35,.05);
+  transition: background-color .2s ease, border-color .2s ease,
+              box-shadow .2s ease, transform .12s ease;
+}
+.more__head:hover{
+  background:#e3ece7;
+  border-color:var(--accent);
+  box-shadow:0 6px 16px rgba(31,39,35,.10);
+  transform:translateY(-1px);
+}
+.more__head:active{
+  transform:translateY(1px);
+  box-shadow:0 1px 2px rgba(31,39,35,.05);
+}
+
+/* 右はしの、丸いバッジ */
+.more__mark{
+  width:30px; height:30px; border-radius:50%;
+  background:var(--accent);
+  display:inline-flex; align-items:center; justify-content:center;
+  transition: transform .3s ease, background-color .2s ease;
+  animation: moreBadgePulse 2.8s ease-out infinite;
+}
+.more__mark::before,
+.more__mark::after{
+  left:50%; top:50%; width:13px; height:2px;
+  margin:-1px 0 0 -6.5px;
+  background:#fff;
+  transition: opacity .2s ease, transform .3s ease;
+}
+.more__mark::after{ transform:rotate(90deg); }
+.more__head:hover .more__mark{ background:var(--accent-dark); transform:scale(1.06); }
+
+/* 開いているとき：バッジが回って「－」になり、光る動きは止まります */
+.more[open] .more__mark{ transform:rotate(180deg); animation:none; }
+.more[open] .more__head:hover .more__mark{ transform:rotate(180deg) scale(1.06); }
+.more[open] .more__mark::after{ display:block; opacity:0; transform:rotate(0deg); }
+
+/* 閉じているあいだ、バッジのまわりがゆっくり広がって消えます */
+@keyframes moreBadgePulse{
+  0%   { box-shadow:0 0 0 0 rgba(43,97,81,.40); }
+  70%  { box-shadow:0 0 0 11px rgba(43,97,81,0); }
+  100% { box-shadow:0 0 0 0 rgba(43,97,81,0); }
+}
+
+/* 開いたときの中身 */
+.more__body{
+  padding:18px 4px 2px;
+  border-top:0;
+  animation: moreOpen .3s ease both;
+}
+@keyframes moreOpen{
+  from{ opacity:0; transform:translateY(-7px); }
+  to  { opacity:1; transform:translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .more__head,
+  .more__mark,
+  .more__mark::before,
+  .more__mark::after{ transition:none; animation:none; }
+  .more__head:hover,
+  .more__head:active{ transform:none; }
+  .more__head:hover .more__mark{ transform:none; }
+  .more[open] .more__head:hover .more__mark{ transform:rotate(180deg); }
+  .more__body{ animation:none; }
+}
+
+/* =========================================================
+   2026-12-15（1）文字を全体的に大きく
+   ページ全体の文字の基準を 16px → 17.5px にしています（約1割大きく）。
+   ただし上の帯（メニュー）だけは、パソコンで2段に折り返さないよう
+   今までと同じ大きさに戻してあります。
+   もっと大きく／小さくしたいときは、下の 17.5px だけを変えてください。
+   ========================================================= */
+html{ font-size:17.5px; }
+
+/* 上の帯は、今までと同じ見た目のまま（折り返し防止） */
+.gnav__a{ font-size:.731rem; }
+.gnav__cta{ font-size:.731rem; }
+.gnav__toggle{ font-size:.731rem; }
+.header .group{ font-size:.695rem; }
+@media (max-width:1419px){
+  /* スマホのメニューは開いて読むものなので、こちらは大きいままにします */
+  .gnav__a{ font-size:.92rem; }
+  .gnav__a small{ font-size:.76rem; }
+  .gnav__a--cta{ font-size:.96rem; }
+}
+
+/* 細かいところで小さすぎた文字を、すこし底上げします */
+.lede{ font-size:1rem; }
+.card p{ font-size:.97rem; }
+.photos figcaption{ font-size:.9rem; }
+.day-what{ font-size:.97rem; }
+.feat p{ font-size:.94rem; }
+.dl-meta{ font-size:.86rem; }
+.spec dt{ font-size:.84rem; }
+.footer{ font-size:.94rem; }
+.access dt{ font-size:.88rem; }
+
+/* =========================================================
+   2026-12-15（2）「くわしく」を、押せるボタンらしく
+   4つの札の下にあった小さな文字を、緑で塗った丸いボタンにしました。
+   すぐ上の「◯◯のページへ」ボタンと形がそろうので、
+   注釈がなくても「押すところ」だと分かります。
+   このかたまりだけ消せば、元の見た目に戻ります。
+   ========================================================= */
+.stages--4 .stage__sub{ margin-bottom:1.15em; }
+
+.stages--4 .stage__more{
+  margin:auto 0 0;
+  padding:11px 16px;
+  border-top:0;
+  justify-content:center; gap:.45em;
+  background:var(--accent); color:#fff;
+  border-radius:999px;
+  font-size:.88rem; letter-spacing:.02em;
+  box-shadow:0 2px 8px rgba(43,97,81,.26);
+  transition: background-color .2s ease, box-shadow .2s ease, transform .12s ease;
+}
+.stages--4 .stage:hover .stage__more{
+  background:var(--accent-dark);
+  box-shadow:0 7px 18px rgba(43,97,81,.34);
+}
+.stages--4 .stage:active .stage__more{
+  transform:translateY(1px);
+  box-shadow:0 2px 6px rgba(43,97,81,.26);
+}
+.stages--4 .stage__more .stage__mark{
+  width:20px; height:20px;
+  background:rgba(255,255,255,.26); color:#fff;
+}
+.stages--4 .stage__more .stage__mark svg{ width:12px; height:12px; }
+
+@media (prefers-reduced-motion: reduce){
+  .stages--4 .stage__more{ transition:none; }
+  .stages--4 .stage:active .stage__more{ transform:none; }
+}
+
+/* =========================================================
+   2026-12-15（3）文字を大きくしたことによる、細い画面の調整
+   ・電話ボタンは、幅430px以下で「見出し＋番号」を2段に
+   ・フッターの項目は、幅400px以下で見出しと中身を2段に
+   （どちらも、文字がはみ出して横スクロールが出るのを防ぐためです）
+   ========================================================= */
+@media (max-width:430px){
+  .btn--tel{
+    flex-direction:column; gap:0; line-height:1.45;
+    padding-top:10px; padding-bottom:10px;
+  }
+  .btn--tel .label{ font-size:.86rem; font-weight:600; }
+  .btn--tel .num{ font-size:1.22rem; }
+}
+@media (max-width:400px){
+  .footer{ padding-left:18px; padding-right:18px; }
+  .access > div{ grid-template-columns:1fr; gap:.15em; }
+  .access dt{ font-size:.82rem; }
+}
 
 </style>
 </head>
@@ -2222,7 +2402,7 @@ body > .fv{ background:var(--ine5); }
         </span>
         <span class="stage__name">ご相談</span>
         <span class="stage__sub">最初のご相談の際から、<span class="nb">「おうちに帰る」</span>までの道すじを一緒に考えます。</span>
-        <span class="stage__more">くわしく<span class="stage__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></span>
+        <span class="stage__more">くわしく見る<span class="stage__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></span>
       </button>
       <span class="stage__arrow" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -2243,7 +2423,7 @@ body > .fv{ background:var(--ine5); }
         </span>
         <span class="stage__name">入所・ショートステイ</span>
         <span class="stage__sub">体調を再び整える時間と、暮らしの練習。</span>
-        <span class="stage__more">くわしく<span class="stage__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></span>
+        <span class="stage__more">くわしく見る<span class="stage__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></span>
       </button>
       <span class="stage__arrow" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -2264,7 +2444,7 @@ body > .fv{ background:var(--ine5); }
         </span>
         <span class="stage__name">退所調整</span>
         <span class="stage__sub">退所後の生活を見据えて、住まいとサービスをあらかじめ整えます。</span>
-        <span class="stage__more">くわしく<span class="stage__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></span>
+        <span class="stage__more">くわしく見る<span class="stage__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></span>
       </button>
       <span class="stage__arrow" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -2285,11 +2465,9 @@ body > .fv{ background:var(--ine5); }
         </span>
         <span class="stage__name">おうちでの暮らし</span>
         <span class="stage__sub">帰ってからも、同じチームがかかわります。</span>
-        <span class="stage__more">くわしく<span class="stage__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></span>
+        <span class="stage__more">くわしく見る<span class="stage__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></span>
       </button>
     </div>
-
-    <p class="stages__hint">▲ 札を押すと、それぞれのくわしい説明が開きます。</p>
 
     <p class="point-note">
       <span class="point-note__tag"><span class="point-note__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 1 3.6 10.8c-.6.5-.9 1.1-.9 1.7H9.3c0-.6-.3-1.2-.9-1.7A6 6 0 0 1 12 3z"/></svg></span>ポイント</span>

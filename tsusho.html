@@ -1765,6 +1765,169 @@ body > .fv{ background:var(--ine5); }
   .gnav__homeico{ width:16px; height:16px; }
 }
 
+/* =========================================================
+   2026-12-15（1）文字を全体的に大きく
+   ページ全体の文字の基準を 16px → 17.5px にしています（約1割大きく）。
+   ただし上の帯（メニュー）だけは、パソコンで2段に折り返さないよう
+   今までと同じ大きさに戻してあります。
+   もっと大きく／小さくしたいときは、下の 17.5px だけを変えてください。
+   ========================================================= */
+html{ font-size:17.5px; }
+
+/* 上の帯は、今までと同じ見た目のまま（折り返し防止） */
+.gnav__a{ font-size:.731rem; }
+.gnav__cta{ font-size:.731rem; }
+.gnav__toggle{ font-size:.731rem; }
+.header .group{ font-size:.695rem; }
+@media (max-width:1419px){
+  /* スマホのメニューは開いて読むものなので、こちらは大きいままにします */
+  .gnav__a{ font-size:.92rem; }
+  .gnav__a small{ font-size:.76rem; }
+  .gnav__a--cta{ font-size:.96rem; }
+}
+
+/* 細かいところで小さすぎた文字を、すこし底上げします */
+.lede{ font-size:1rem; }
+.card p{ font-size:.97rem; }
+.photos figcaption{ font-size:.9rem; }
+.day-what{ font-size:.97rem; }
+.feat p{ font-size:.94rem; }
+.dl-meta{ font-size:.86rem; }
+.spec dt{ font-size:.84rem; }
+.footer{ font-size:.94rem; }
+.access dt{ font-size:.88rem; }
+
+/* =========================================================
+   2026-12-15（3）文字を大きくしたことによる、細い画面の調整
+   ・電話ボタンは、幅430px以下で「見出し＋番号」を2段に
+   ・フッターの項目は、幅400px以下で見出しと中身を2段に
+   （どちらも、文字がはみ出して横スクロールが出るのを防ぐためです）
+   ========================================================= */
+@media (max-width:430px){
+  .btn--tel{
+    flex-direction:column; gap:0; line-height:1.45;
+    padding-top:10px; padding-bottom:10px;
+  }
+  .btn--tel .label{ font-size:.86rem; font-weight:600; }
+  .btn--tel .num{ font-size:1.22rem; }
+}
+@media (max-width:400px){
+  .footer{ padding-left:18px; padding-right:18px; }
+  .access > div{ grid-template-columns:1fr; gap:.15em; }
+  .access dt{ font-size:.82rem; }
+}
+
+/* =========================================================
+   2026-12-16　「あらまし」を作り直しました（案1：数字を主役に）
+   ・いちばん伝わる数字を、大きなカードで3つ見せます
+   ・残りの項目は、ひとつの白い箱にまとめました
+   ・「サービスの内容」は、長い一文をやめて、チェック付きの札に分けました
+   ・お問い合わせは、押せる電話ボタンにしました
+   前の「細い線で区切った表」に戻したいときは、このかたまりを消して、
+   本文の <div class="facts facts--v2"> … </div> を元の <dl class="facts"> に戻してください。
+   ========================================================= */
+.facts--v2{ display:block; margin-bottom:0; }
+/* 前の表の指定（.facts > div）が中の箱にかからないように、いったん打ち消します */
+.facts--v2 > div{ display:block; grid-template-columns:none; gap:0; padding:0; border:0; }
+
+/* ---- 数字のカード3つ ---- */
+.facts--v2 > .statrow{
+  display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin:0 0 26px;
+}
+.stat{
+  position:relative; overflow:hidden;
+  background:var(--white); border:1px solid var(--line);
+  border-radius:18px; box-shadow:var(--shadow);
+  padding:22px 24px 20px;
+}
+/* 名刺と同じ、三角の飾り（見た目だけのものです） */
+.stat::after{
+  content:""; position:absolute; right:0; bottom:0; width:72px; height:72px;
+  background:linear-gradient(to bottom right, transparent 49.9%, var(--ine3) 50%);
+}
+.stat__lab{
+  display:inline-flex; align-items:center;
+  font-size:.82rem; font-weight:700; letter-spacing:.06em;
+  color:var(--accent); background:var(--mist);
+  border-radius:999px; padding:3px 13px;
+}
+.stat__num{
+  display:block; margin-top:.5em;
+  font-size:2.5rem; font-weight:700; line-height:1.15;
+  color:var(--accent-dark); letter-spacing:.01em;
+  font-variant-numeric:tabular-nums;
+}
+.stat__num small{ font-size:1.1rem; margin-left:.15em; }
+.stat__num--sm{ font-size:1.65rem; line-height:1.35; }
+.stat__sub{ display:block; font-size:.88rem; color:var(--ink-soft); line-height:1.75; }
+
+/* ---- 残りの項目の箱 ---- */
+.rows{
+  display:grid; gap:0; margin:0;
+  background:var(--white); border:1px solid var(--line);
+  border-radius:18px; box-shadow:var(--shadow); overflow:hidden;
+}
+.rows > div{
+  display:grid; grid-template-columns:9.5em 1fr; gap:1.4em;
+  padding:18px 26px; align-items:start;
+}
+.rows > div + div{ border-top:1px solid var(--line); }
+.rows > div:nth-child(even){ background:var(--mist); }
+.rows dt{ margin:0; }
+.rows dd{ margin:0; font-size:.97rem; line-height:1.9; }
+.rows .pill{
+  display:inline-block; white-space:nowrap;
+  font-size:.8rem; font-weight:700; letter-spacing:.04em;
+  color:var(--accent-dark); background:var(--accent-pale);
+  border:1px solid rgba(43,97,81,.2); border-radius:999px; padding:3px 14px;
+}
+
+/* ---- チェック付きの札 ---- */
+.chips{ display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none; }
+.chips li{
+  display:inline-flex; align-items:center; gap:.4em;
+  font-size:.88rem; font-weight:600; color:var(--accent-dark);
+  background:var(--white); border:1px solid rgba(43,97,81,.2);
+  border-radius:999px; padding:5px 14px 5px 9px;
+}
+.chk{
+  display:inline-flex; align-items:center; justify-content:center; flex:none;
+  width:17px; height:17px; border-radius:50%;
+  background:var(--leaf); color:#fff;
+}
+.chk svg{ width:11px; height:11px; }
+
+/* ---- 電話ボタン ---- */
+.telbtn{
+  display:inline-flex; align-items:center; gap:.6em;
+  background:var(--accent); color:#fff; text-decoration:none; font-weight:700;
+  border-radius:999px; padding:9px 22px 9px 14px;
+  box-shadow:0 2px 8px rgba(43,97,81,.26);
+  transition: background-color .2s ease, box-shadow .2s ease, transform .12s ease;
+}
+.telbtn:hover{ background:var(--accent-dark); box-shadow:0 7px 18px rgba(43,97,81,.34); }
+.telbtn:active{ transform:translateY(1px); }
+.telbtn:focus-visible{ outline:3px solid var(--accent-dark); outline-offset:3px; }
+.telbtn .ico{
+  display:inline-flex; align-items:center; justify-content:center; flex:none;
+  width:26px; height:26px; border-radius:50%; background:rgba(255,255,255,.24);
+}
+.telbtn .ico svg{ width:15px; height:15px; }
+.telbtn .no{ font-size:1.18rem; letter-spacing:.03em; white-space:nowrap; }
+
+@media (max-width:860px){
+  .facts--v2 > .statrow{ grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px; }
+  .stat{ padding:18px 20px 16px; }
+  .stat__num{ font-size:2.2rem; }
+}
+@media (max-width:620px){
+  .rows > div{ grid-template-columns:1fr; gap:.7em; padding:16px 18px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .telbtn{ transition:none; }
+  .telbtn:active{ transform:none; }
+}
+
 </style>
 </head>
 
@@ -1892,13 +2055,49 @@ body > .fv{ background:var(--ine5); }
       <li>祝日も営業</li>
     </ul>
 
-    <dl class="facts">
-      <div><dt>営業日</dt><dd>月曜〜金曜<span class="spec-sub">祝日も営業しています</span></dd></div>
-      <div><dt>利用時間</dt><dd>8:30 〜 17:30<span class="spec-sub">半日からのご利用も可能（曜日は応相談）</span></dd></div>
-      <div><dt>早帰り</dt><dd>12:00（昼食なし）／ 13:30（昼食あり）</dd></div>
-      <div><dt>送迎</dt><dd>ご自宅までお迎えにうかがい、お送りします</dd></div>
-      <div><dt>お問い合わせ</dt><dd><a href="tel:0487883100">048-788-3100</a></dd></div>
-    </dl>
+    <!-- あらまし（2026-12-16 作り直し。老健ページと同じ形にそろえました） -->
+    <div class="facts facts--v2">
+
+      <div class="statrow">
+        <div class="stat">
+          <span class="stat__lab">営業日</span>
+          <span class="stat__num">月〜金</span>
+          <span class="stat__sub">祝日も営業しています</span>
+        </div>
+        <div class="stat">
+          <span class="stat__lab">利用時間</span>
+          <span class="stat__num stat__num--sm">8:30 〜 17:30</span>
+          <span class="stat__sub">半日からのご利用も可能<br>（曜日は応相談）</span>
+        </div>
+        <div class="stat">
+          <span class="stat__lab">早帰り</span>
+          <span class="stat__num stat__num--sm">12:00 / 13:30</span>
+          <span class="stat__sub">12:00は昼食なし<br>13:30は昼食あり</span>
+        </div>
+      </div>
+
+      <dl class="rows">
+        <div>
+          <dt><span class="pill">送迎</span></dt>
+          <dd>ご自宅までお迎えにうかがい、お送りします。</dd>
+        </div>
+        <div>
+          <dt><span class="pill">できること</span></dt>
+          <dd><ul class="chips">
+          <li><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>リハビリテーション</li>
+          <li><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>入浴のお手伝い</li>
+          <li><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>お食事</li>
+          <li><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>健康チェック</li>
+          <li><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>レクリエーション</li>
+        </ul></dd>
+        </div>
+        <div>
+          <dt><span class="pill">お問い合わせ</span></dt>
+          <dd><a class="telbtn" id="btn-tel-facts-tsusho" href="tel:0487883100"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span class="no">048-788-3100</span></a></dd>
+        </div>
+      </dl>
+
+    </div>
 
     <p class="lede" style="margin-bottom:0">見学はいつでもできます。お気軽にお申しつけください。</p>
   </div>

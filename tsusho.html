@@ -1954,6 +1954,176 @@ html{ font-size:17.5px; }
   .pagephoto + .section{ padding-top:40px; }
 }
 
+/* =========================================================
+   2026-12-16　下層ページのデザインを「案A（雑誌風）」に
+   ・見出しを明朝体にして、左ぞろえに
+   ・節のはじめに「01 施設のこと」の番号を立てる
+   ・影と角丸をおさえ、細い線で区切る
+   ・いちばん上の写真を、画面の端までのばす
+   もとの形に戻したいときは、このかたまりごと消してください。
+   ========================================================= */
+:root{
+  /* 明朝体。パソコン・スマホにもともと入っている書体を使うので、
+     追加の読み込みはありません（端末によって見え方が少し変わります） */
+  --min:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif CJK JP","Noto Serif JP",serif;
+}
+
+/* ---- ページの見出し帯 ---- */
+.pagehead{ padding:40px 24px 34px; }
+.pagehead__kick{
+  font-size:.78rem; letter-spacing:.3em; color:rgba(255,255,255,.72);
+  margin:0 0 .9em;
+}
+.pagehead h1{
+  font-family:var(--min); font-weight:600;
+  font-size: clamp(1.6rem, 4.6vw, 2.5rem);
+  line-height:1.38; letter-spacing:.06em;
+}
+.pagehead .badge{
+  font-family:var(--sans, inherit); font-size:.72rem;
+  background:transparent; color:#fff; border:1px solid rgba(255,255,255,.7);
+  vertical-align:.4em; margin-left:1em;
+}
+
+/* ---- いちばん上の写真は、画面の端まで ---- */
+.pagephoto{ margin-top:0; padding:0; }
+.pagephoto > .wrap{ max-width:none; width:100%; }
+.pagephoto img{
+  aspect-ratio:3.1 / 1; object-position:50% 46%;
+  border-radius:0; box-shadow:none;
+}
+.pagephoto + .section{ padding-top:60px; }
+@media (max-width:760px){
+  /* スマホでは、帯が細くなりすぎないように */
+  .pagephoto img{ aspect-ratio:2 / 1; object-position:62% 50%; }
+}
+
+/* ---- 見出し ---- */
+.section .h2{
+  font-family:var(--min); font-weight:600;
+  font-size: clamp(1.4rem, 3.6vw, 2.1rem);
+  line-height:1.6; letter-spacing:.05em;
+  color:var(--accent-dark);
+  text-align:left; margin:0 0 .6em;
+}
+.section .h2 span{ white-space:normal; }
+.section .h2 + .lede,
+.section .lede{
+  text-align:left; margin-left:0; margin-right:0; max-width:34em;
+}
+.sub-h{ font-family:var(--min); font-weight:600; text-align:left; }
+.sub-h::before{ content:none; }
+.sub-h + .sub-lede{ text-align:left; margin-left:0; margin-right:0; max-width:34em; }
+.tags{ justify-content:flex-start; }
+.dl-note{ text-align:left; }
+.dl-list{ margin-left:0; margin-right:0; }
+
+/* ---- 節のはじめの「01 施設のこと」 ---- */
+@media (min-width:980px){
+  .section > .wrap{ position:relative; padding-left:240px; }
+  .section .h2[data-no]{
+    border-top:1px solid var(--line); padding-top:16px;
+  }
+  .section .h2[data-no]::before{
+    content: attr(data-no);
+    position:absolute; left:0; top:0; width:200px;
+    border-top:2px solid var(--accent-dark); padding-top:14px;
+    font-family:var(--min); font-weight:600;
+    font-size:1.9rem; line-height:1; letter-spacing:.06em;
+    color:var(--accent);
+    background:none; margin:0; height:auto; display:block;
+  }
+  .section .h2[data-no]::after{
+    content: attr(data-label);
+    position:absolute; left:0; top:68px; width:200px;
+    font-size:.82rem; font-weight:700; letter-spacing:.14em;
+    color:var(--ink-soft); line-height:1.6;
+  }
+}
+@media (max-width:979px){
+  /* 細い画面では、番号と名前を見出しの上に小さく出します */
+  .section .h2[data-no]::before{
+    content: attr(data-no) "　" attr(data-label);
+    display:block; width:auto; height:auto; margin:0 0 .7em;
+    background:none; border:0;
+    font-size:.78rem; font-weight:700; letter-spacing:.14em;
+    color:var(--accent); line-height:1.6;
+  }
+  .section .h2[data-no]::after{ content:none; }
+}
+
+/* ---- 影と角丸をおさえる ---- */
+.ph-img, .photos img, .pics img, .day-card img, .tlpic img,
+.staff .ph-round, .staff__item .ph-img{
+  border-radius:6px; box-shadow:none;
+}
+.card, .dl-item, .rows, .point-note, .steps li, .team-all,
+.insta-sub, .insta-embed, .footer__map iframe{
+  box-shadow:none;
+}
+.dl-item, .steps li, .point-note, .rows{ border-radius:6px; }
+.dl-item{ background:var(--white); border:1px solid var(--line); }
+.dl-item:hover{ background:var(--mist); }
+.tag-h{ border-radius:6px; box-shadow:none; }
+.pickup{ border-radius:6px; }
+
+/* ---- あらまし（数字）を、箱から線へ ---- */
+.facts--v2 > .statrow{ gap:0; }
+.stat{
+  background:none; border:0; border-top:1px solid var(--line);
+  border-radius:0; box-shadow:none;
+  padding:22px 26px 10px 0;
+}
+.stat + .stat{ border-left:1px solid var(--line); padding-left:26px; }
+.stat::after{ content:none; }
+.stat__lab{
+  background:none; padding:0; border-radius:0;
+  font-size:.8rem; letter-spacing:.12em; color:var(--ink-soft);
+}
+.stat__num{
+  font-family:var(--min); font-weight:600;
+  font-size:2.9rem; line-height:1.15; margin-top:.15em;
+}
+.stat__num--sm{ font-size:1.8rem; }
+.stat__num small{ font-family:inherit; font-size:1rem; }
+.rows{ border-radius:6px; }
+
+
+/* 1日の写真は、左に番号の列ができたぶん狭くなるので、5つ並べ方を指定します */
+@media (min-width:980px){
+  .day-grid{ grid-template-columns:repeat(5, 1fr); gap:12px; }
+}
+@media (max-width:860px){
+  .stat{ padding:18px 0 10px; }
+  .stat + .stat{ border-left:0; padding-left:0; }
+  .stat__num{ font-size:2.4rem; }
+}
+
+
+/* =========================================================
+   2026-12-17（2）見出しの飾りを三角に（案ウ）
+   短い緑の横棒をやめ、見出しを三角ではさみます。
+   色は博滇会カラー一覧表のものです。
+     博（深紅）1 #A93A2E … 線だけの三角（左）
+     滇（深藍）1 #1E4068 … 塗りの三角（右）
+   緑の面（ご相談の節）の上では、うすい版を使います。
+     博（深紅）4 #DDB0AB ／ 滇（深藍）5 #D2D9E1
+   ========================================================= */
+.cta .h2::before, .cta .h2::after{
+  content:""; display:inline-block; vertical-align:-.06em;
+  width:.72em; height:.72em; margin:0; border-radius:0;
+  background-color:transparent;
+  background-repeat:no-repeat; background-position:center; background-size:contain;
+}
+.cta .h2::before{ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M2 22 L22 22 L22 2 Z' fill='none' stroke='%23DDB0AB' stroke-width='2.2' stroke-linejoin='round'/></svg>"); margin-right:.5em; }
+.cta .h2::after{  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M2 2 L22 2 L2 22 Z' fill='%23D2D9E1'/></svg>"); margin-left:.5em; }
+
+/* ご相談の節の見出しも、ほかとそろえて明朝に */
+.cta .h2{
+  font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif CJK JP","Noto Serif JP",serif;
+  font-weight:600; letter-spacing:.05em;
+}
+
 </style>
 </head>
 
@@ -2066,6 +2236,7 @@ html{ font-size:17.5px; }
 
 
   <div class="wrap">
+    <p class="pagehead__kick">ル・サンク湯澤</p>
     <h1>通所リハビリテーション<span class="badge">送迎あり</span></h1>
   </div>
 </div>
@@ -2085,7 +2256,7 @@ html{ font-size:17.5px; }
 
 <section class="section" aria-labelledby="about-title">
   <div class="wrap">
-    <h2 class="h2" id="about-title">自分らしく元気に動ける毎日へ。</h2>
+    <h2 class="h2" data-no="01" data-label="通所リハのこと" id="about-title">自分らしく元気に動ける毎日へ。</h2>
     <p class="lede">専門スタッフによる丁寧な指導で、身体機能の維持・改善を目指します。医師・看護師が常駐し、日々の体調管理から緊急時の対応、ご自宅での生活のサポートまで。<strong>半日からのご利用も可能</strong>ですので、無理なく安心して、自分らしいリハビリを続けていただけます。</p>
     <ul class="tags">
       <li>半日からOK</li>
@@ -2144,7 +2315,7 @@ html{ font-size:17.5px; }
 
 <section class="section section--white" aria-labelledby="reha-title">
   <div class="wrap">
-    <h2 class="h2" id="reha-title">3職種の専門職による、個別リハビリ</h2>
+    <h2 class="h2" data-no="02" data-label="リハビリ" id="reha-title">3職種の専門職による、個別リハビリ</h2>
     <p class="lede">リハビリ職が<strong>1対1</strong>で、お一人おひとりに合わせた丁寧なケアを行います。</p>
     <ul class="tags">
       <li>PT 理学療法士</li>
@@ -2178,7 +2349,7 @@ html{ font-size:17.5px; }
      写真は、その時間のところに置いてあります。 -->
 <section class="section" aria-labelledby="day-title">
   <div class="wrap">
-    <h2 class="h2" id="day-title"><span>こんなふうに、</span><span>1日を過ごします。</span></h2>
+    <h2 class="h2" data-no="03" data-label="一日の流れ" id="day-title"><span>こんなふうに、</span><span>1日を過ごします。</span></h2>
     <p class="lede">運動のためのリハビリだけではありません。送迎・入浴・お食事・レクリエーションまで、<strong>暮らしを支えるものが、ここにそろっています。</strong>おおよその流れです。実際は体調やご希望に合わせて調整します。</p>
 
     <ol class="timeline timeline--pics">
@@ -2276,7 +2447,7 @@ html{ font-size:17.5px; }
 </section>
 <section class="section section--white" aria-labelledby="step-title">
   <div class="wrap">
-    <h2 class="h2" id="step-title">ご利用までの流れ</h2>
+    <h2 class="h2" data-no="04" data-label="ご利用までの流れ" id="step-title">ご利用までの流れ</h2>
     <p class="lede">ケアマネジャーの方、ご本人・ご家族、どちらからのご相談でも承ります。</p>
     <ul class="steps">
       <li><span class="no">1</span><div><h3>お電話でご相談</h3><p><a href="tel:0487883100">048-788-3100</a> へお電話ください。ご本人の状態や、通いたい曜日のご希望をお聞かせください。</p></div></li>
@@ -2291,7 +2462,7 @@ html{ font-size:17.5px; }
 
 <section class="section" aria-labelledby="after-title">
   <div class="wrap">
-    <h2 class="h2" id="after-title">「帰る」を、「暮らし続ける」に変える。</h2>
+    <h2 class="h2" data-no="05" data-label="帰ってからの支え" id="after-title">「帰る」を、「暮らし続ける」に変える。</h2>
     <p class="lede">ル・サンク湯澤は、<strong>介護老人保健施設（在宅強化型）</strong>・<strong>通所リハビリテーション</strong>・<strong>訪問リハビリステーション くるみ</strong>の3つを、同じ建物で運営しています。</p>
     <p>老健からおうちに帰った方も、はじめから在宅の方も、同じ場所で受けとめます。体調をくずされたときは、<strong>必要に応じて入所に戻ることもできます。</strong></p>
 
@@ -2327,7 +2498,7 @@ html{ font-size:17.5px; }
 
 <section class="section section--white" aria-labelledby="dl-title">
   <div class="wrap">
-    <h2 class="h2" id="dl-title">資料を、ご覧いただけます。</h2>
+    <h2 class="h2" data-no="06" data-label="資料" id="dl-title">資料を、ご覧いただけます。</h2>
     <p class="lede">入力なしで、そのままご覧いただけます。印刷してお使いください。</p>
     <ul class="dl-list">
       <li>
@@ -2370,7 +2541,7 @@ html{ font-size:17.5px; }
 
 <section class="section" aria-labelledby="insta-title">
   <div class="wrap">
-    <h2 class="h2" id="insta-title">ふだんの様子は、Instagramで</h2>
+    <h2 class="h2" data-no="07" data-label="Instagram" id="insta-title">ふだんの様子は、Instagramで</h2>
     <p class="lede">体操やレクリエーション、製作活動、手作りおやつ。その日その日のできごとを、職員が投稿しています。</p>
     <!--
       ▼差し替え⑦：Instagramの埋め込みコード（通所リハビリテーション）

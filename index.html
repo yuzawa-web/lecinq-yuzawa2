@@ -2228,6 +2228,84 @@ html{ font-size:17.5px; }
   .access dt{ font-size:.82rem; }
 }
 
+
+/* =========================================================
+   2026-12-17（1）トップページを案A-2に
+   見出しを明朝体の左ぞろえにして、影と角丸をおさえました。
+   気に入らないときは、このかたまりごと消せば元に戻ります。
+   ========================================================= */
+:root{
+  --min:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif CJK JP","Noto Serif JP",serif;
+}
+/* 見出し */
+.section .h2{
+  font-family:var(--min); font-weight:600;
+  font-size: clamp(1.4rem, 3.6vw, 2.1rem);
+  line-height:1.6; letter-spacing:.05em; color:var(--accent-dark);
+  text-align:left; margin:0 0 .6em;
+}
+.section .h2 span{ white-space:normal; }
+.section .h2 + .lede, .section .lede{
+  text-align:left; margin-left:0; margin-right:0; max-width:34em;
+}
+.sub-h{ font-family:var(--min); font-weight:600; text-align:left; }
+.sub-h::before{ content:none; }
+.sub-h + .sub-lede{ text-align:left; margin-left:0; margin-right:0; max-width:34em; }
+.tags{ justify-content:flex-start; }
+.dl-note{ text-align:left; }
+.dl-list{ margin-left:0; margin-right:0; }
+.stages__hint{ text-align:left; }
+.team-all{ text-align:left; }
+.team-all .tags{ justify-content:flex-start; }
+
+/* 影と角丸をおさえる */
+.ph-img, .photos img, .flow__photo img, .staff__item .ph-img, .card__photo img{
+  border-radius:6px; box-shadow:none;
+}
+.card__photo img{ border-radius:0; }
+.card{ border-radius:6px; box-shadow:none; }
+.dl-item{ border-radius:6px; box-shadow:none; background:var(--white); border:1px solid var(--line); }
+.point-note, .team-all, .stages--4 .stage{ border-radius:6px; box-shadow:none; }
+.tag-h{ border-radius:6px; box-shadow:none; }
+.insta-sub, .insta-embed{ box-shadow:none; }
+.staff .ph-round{ box-shadow:none; }
+
+/* 1枚目のすぐ下の帯も、左ぞろえに */
+.fv__inner{ text-align:left; }
+.fv .services{ justify-content:flex-start; }
+.fv .actions{ justify-content:flex-start; }
+
+/* 見出しの上に、細い線だけ */
+.section .h2{ border-top:1px solid var(--line); padding-top:18px; }
+
+
+/* =========================================================
+   2026-12-17（2）見出しの飾りを三角に（案ウ）
+   短い緑の横棒をやめ、見出しを三角ではさみます。
+   色は博滇会カラー一覧表のものです。
+     博（深紅）1 #A93A2E … 線だけの三角（左）
+     滇（深藍）1 #1E4068 … 塗りの三角（右）
+   緑の面（ご相談の節）の上では、うすい版を使います。
+     博（深紅）4 #DDB0AB ／ 滇（深藍）5 #D2D9E1
+   ========================================================= */
+.section .h2::before, .section .h2::after,
+.cta .h2::before, .cta .h2::after{
+  content:""; display:inline-block; vertical-align:-.06em;
+  width:.72em; height:.72em; margin:0; border-radius:0;
+  background-color:transparent;
+  background-repeat:no-repeat; background-position:center; background-size:contain;
+}
+.cta .h2::before{ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M2 22 L22 22 L22 2 Z' fill='none' stroke='%23DDB0AB' stroke-width='2.2' stroke-linejoin='round'/></svg>"); margin-right:.5em; }
+.cta .h2::after{  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M2 2 L22 2 L2 22 Z' fill='%23D2D9E1'/></svg>"); margin-left:.5em; }
+.section .h2::before{ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M2 22 L22 22 L22 2 Z' fill='none' stroke='%23A93A2E' stroke-width='2.2' stroke-linejoin='round'/></svg>"); margin-right:.5em; }
+.section .h2::after{  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M2 2 L22 2 L2 22 Z' fill='%231E4068'/></svg>"); margin-left:.5em; }
+
+/* ご相談の節の見出しも、ほかとそろえて明朝に */
+.cta .h2{
+  font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif CJK JP","Noto Serif JP",serif;
+  font-weight:600; letter-spacing:.05em;
+}
+
 </style>
 </head>
 
@@ -2732,7 +2810,7 @@ html{ font-size:17.5px; }
      ▼差し替え⑭：写真6枚と説明は仮です。実際の場面に差し替えてください -->
 <section class="section" aria-labelledby="kids-title">
   <div class="wrap">
-    <h2 class="h2" id="kids-title"><span>ル・サンク湯澤の、</span><span>ふだんのこと</span></h2>
+    <h2 class="h2" id="kids-title"><span>ル・サンク湯澤の日常</span></h2>
 
     <h3 class="tag-h"><span class="tag-h__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S3.8 15.2 3.8 9.9A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 8.2 2.3c0 5.3-8.2 10.6-8.2 10.6z"/></svg></span><span class="tag-h__txt">施設内の保育園との交流</span></h3>
     <p class="lede">ル・サンク湯澤の中には、<strong>もみじナースリー</strong>という保育園があります。同じ建物のこどもたちと交流する機会を、<strong>定期的に</strong>設けています。子どもたちとの交流を通して、日々の楽しみや心の活性化につながる時間を大切にしています。</p>

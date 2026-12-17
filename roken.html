@@ -2085,6 +2085,31 @@ html{ font-size:17.5px; }
   .stat__num{ font-size:2.4rem; }
 }
 
+
+/* =========================================================
+   2026-12-17（2）見出しの飾りを三角に（案ウ）
+   短い緑の横棒をやめ、見出しを三角ではさみます。
+   色は博滇会カラー一覧表のものです。
+     博（深紅）1 #A93A2E … 線だけの三角（左）
+     滇（深藍）1 #1E4068 … 塗りの三角（右）
+   緑の面（ご相談の節）の上では、うすい版を使います。
+     博（深紅）4 #DDB0AB ／ 滇（深藍）5 #D2D9E1
+   ========================================================= */
+.cta .h2::before, .cta .h2::after{
+  content:""; display:inline-block; vertical-align:-.06em;
+  width:.72em; height:.72em; margin:0; border-radius:0;
+  background-color:transparent;
+  background-repeat:no-repeat; background-position:center; background-size:contain;
+}
+.cta .h2::before{ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M2 22 L22 22 L22 2 Z' fill='none' stroke='%23DDB0AB' stroke-width='2.2' stroke-linejoin='round'/></svg>"); margin-right:.5em; }
+.cta .h2::after{  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M2 2 L22 2 L2 22 Z' fill='%23D2D9E1'/></svg>"); margin-left:.5em; }
+
+/* ご相談の節の見出しも、ほかとそろえて明朝に */
+.cta .h2{
+  font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif CJK JP","Noto Serif JP",serif;
+  font-weight:600; letter-spacing:.05em;
+}
+
 </style>
 </head>
 

@@ -2254,6 +2254,49 @@ body{
 .gnav__barlink:focus-visible{ outline:3px solid var(--accent-dark); outline-offset:2px; }
 .gnav__barlink .gnav__mark{ width:13px; height:13px; margin-left:.3em; }
 
+/* =========================================================
+   2026-12-18　一日の流れを、通所リハビリのページと同じ形にそろえました
+   （時刻 → 内容 → 写真 の、縦に並ぶ形）
+   ========================================================= */
+.timeline--pics li{
+  grid-template-columns:5.4em 1fr minmax(0, 220px);
+  gap:18px; align-items:center; padding:14px 0;
+}
+.timeline--pics .w{ font-size:.98rem; }
+.timeline--pics .wt{ font-weight:700; }
+.tlpic{ margin:0; }
+.tlpic img{
+  width:100%; height:auto; aspect-ratio:4/3; object-fit:cover;
+  border-radius:10px; display:block; background:var(--line);
+  box-shadow:none; max-width:none;
+}
+.tlpic figcaption{ margin-top:.4em; font-size:.8rem; color:var(--ink-soft); line-height:1.55; }
+@media (max-width:760px){
+  /* 細い画面では、写真を文の下に回します */
+  .timeline--pics li{ grid-template-columns:5.4em 1fr; align-items:start; }
+  .tlpic{ grid-column:1 / -1; margin-top:.6em; max-width:420px; }
+}
+@media (max-width:480px){
+  .timeline--pics li{ grid-template-columns:1fr; gap:.35em; }
+  .tlpic{ grid-column:auto; max-width:100%; }
+}
+
+/* =========================================================
+   2026-12-18　上の帯を、スクロールしても画面の上に残します
+   どこまで読んでも「メニュー」と「見学・ご相談」が押せます。
+   ページ内のリンクで飛んだとき、見出しが帯の下に隠れないよう
+   少し余裕（scroll-margin-top）もとっています。
+   ========================================================= */
+body > .header{
+  position:sticky; top:0; z-index:60;
+  background:var(--white);
+  box-shadow:0 1px 0 var(--line), 0 6px 18px rgba(31,39,35,.06);
+}
+:target, [id]{ scroll-margin-top:96px; }
+@media (max-width:520px){
+  :target, [id]{ scroll-margin-top:78px; }
+}
+
 </style>
 </head>
 
@@ -2485,33 +2528,75 @@ body{
   <div class="wrap">
     <h2 class="h2" data-no="03" data-label="一日の流れ" id="day-title">入所された方の、1日</h2>
     <p class="lede">おおよその流れです。実際は体調やご希望に合わせて調整します。</p>
-    <div class="day-grid">
-      <figure class="day-card">
-        <img src="day-1-morning.jpg" alt="朝、起きて身支度をする様子" width="640" height="480" loading="lazy">
-        <p class="day-time">7:00</p>
-        <p class="day-what">起きて、顔を洗って、朝ごはん。</p>
-      </figure>
-      <figure class="day-card">
-        <img src="day-2-reha.jpg" alt="窓の大きな、明るいリハビリのスペース" width="640" height="480" loading="lazy">
-        <p class="day-time">9:30</p>
-        <p class="day-what">リハビリと、入浴。</p>
-      </figure>
-      <figure class="day-card">
-        <img src="day-3-lunch.jpg" alt="食堂で昼食をとる様子" width="640" height="480" loading="lazy">
-        <p class="day-time">12:00</p>
-        <p class="day-what">みんなで、お昼ごはん。</p>
-      </figure>
-      <figure class="day-card">
-        <img src="day-4-afternoon.jpg" alt="午後、制作活動やレクリエーションをしている様子" width="640" height="480" loading="lazy">
-        <p class="day-time">14:00</p>
-        <p class="day-what">集団体操や制作、レクリエーションの時間。</p>
-      </figure>
-      <figure class="day-card">
-        <img src="day-5-room.jpg" alt="居室のようす" width="640" height="480" loading="lazy">
-        <p class="day-time">21:00</p>
-        <p class="day-what">お部屋で、おやすみなさい。</p>
-      </figure>
-    </div>
+    <!-- 2026-12-18：通所リハビリのページと同じ「縦に並ぶ一日の流れ」に作りかえました。
+         写真のないところ（朝食・夕食）も、行として並べられます。 -->
+    <ol class="timeline timeline--pics">
+      <li>
+        <span class="t">7:00</span>
+        <div class="w">
+          <span class="wt">起床・身じたく</span>
+          <small>洗顔や着がえのお手伝いをします</small>
+        </div>
+        <figure class="tlpic">
+          <img src="day-1-morning.jpg" alt="朝、起きて身支度をする様子" width="640" height="480" loading="lazy">
+          <figcaption>朝の身じたくを、職員がお手伝いします</figcaption>
+        </figure>
+      </li>
+      <li>
+        <span class="t">8:00</span>
+        <div class="w">
+          <span class="wt">朝食</span>
+        </div>
+      </li>
+      <li>
+        <span class="t">9:30</span>
+        <div class="w">
+          <span class="wt">リハビリ・入浴</span>
+          <small>お一人ずつの計画にそって行います</small>
+        </div>
+        <figure class="tlpic">
+          <img src="day-2-reha.jpg" alt="窓の大きな、明るいリハビリのスペース" width="640" height="480" loading="lazy">
+          <figcaption>窓の大きな、明るいリハビリのスペースです</figcaption>
+        </figure>
+      </li>
+      <li>
+        <span class="t">12:00</span>
+        <div class="w">
+          <span class="wt">昼食・休憩</span>
+        </div>
+        <figure class="tlpic">
+          <img src="day-3-lunch.jpg" alt="食堂で昼食をとる様子" width="640" height="480" loading="lazy">
+          <figcaption>みんなで、お昼ごはん。食堂でお召しあがりいただきます</figcaption>
+        </figure>
+      </li>
+      <li>
+        <span class="t">14:00</span>
+        <div class="w">
+          <span class="wt">集団体操・制作・レクリエーション</span>
+        </div>
+        <figure class="tlpic">
+          <img src="day-4-afternoon.jpg" alt="午後、制作活動やレクリエーションをしている様子" width="640" height="480" loading="lazy">
+          <figcaption>季節に合わせた制作活動や、レクリエーションの時間</figcaption>
+        </figure>
+      </li>
+      <li>
+        <span class="t">18:00</span>
+        <div class="w">
+          <span class="wt">夕食</span>
+        </div>
+      </li>
+      <li>
+        <span class="t">21:00</span>
+        <div class="w">
+          <span class="wt">消灯</span>
+          <small>夜間も看護師がおります</small>
+        </div>
+        <figure class="tlpic">
+          <img src="day-5-room.jpg" alt="居室のようす" width="640" height="480" loading="lazy">
+          <figcaption>お部屋で、おやすみなさい</figcaption>
+        </figure>
+      </li>
+    </ol>
 
     <p class="day-note">お部屋は、多床室（80床）と個室（20床）をご用意しています。夜間も看護師がおりますので、ご安心ください。</p>
   </div>
@@ -2582,25 +2667,6 @@ body{
       <li><span class="no">4</span><div><h3>入所判定</h3></div></li>
       <li><span class="no">5</span><div><h3>ご入所</h3></div></li>
     </ul>
-  </div>
-</section>
-
-<!-- 「退所したあとも、続きます。」の節は、トップページと同じ内容だったため削除しました（2026-10-28）。
-     ページの終わりの「トップへ」のボタンだけ残しています。 -->
-<section class="section section--back">
-  <div class="wrap">
-    <a class="card-link" id="btn-back-top" href="index.html">
-      <span class="card-link__text">
-        <strong>ル・サンク湯澤のトップへ</strong>
-        <small>通所リハビリテーション・訪問リハビリテーションのご案内はこちら</small>
-      </span>
-      <span class="card-link__arrow" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-             stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 12h15"/><path d="M13 6l6 6-6 6"/>
-        </svg>
-      </span>
-    </a>
   </div>
 </section>
 

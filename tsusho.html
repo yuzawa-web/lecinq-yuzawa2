@@ -2268,6 +2268,22 @@ body{
 .gnav__barlink:focus-visible{ outline:3px solid var(--accent-dark); outline-offset:2px; }
 .gnav__barlink .gnav__mark{ width:13px; height:13px; margin-left:.3em; }
 
+/* =========================================================
+   2026-12-18　上の帯を、スクロールしても画面の上に残します
+   どこまで読んでも「メニュー」と「見学・ご相談」が押せます。
+   ページ内のリンクで飛んだとき、見出しが帯の下に隠れないよう
+   少し余裕（scroll-margin-top）もとっています。
+   ========================================================= */
+body > .header{
+  position:sticky; top:0; z-index:60;
+  background:var(--white);
+  box-shadow:0 1px 0 var(--line), 0 6px 18px rgba(31,39,35,.06);
+}
+:target, [id]{ scroll-margin-top:96px; }
+@media (max-width:520px){
+  :target, [id]{ scroll-margin-top:78px; }
+}
+
 </style>
 </head>
 

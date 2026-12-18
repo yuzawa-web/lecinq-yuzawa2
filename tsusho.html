@@ -107,6 +107,13 @@
 ========================================================================
 -->
 
+<!-- 本文の書体「Noto Sans JP」を読み込みます（2026-12-18）。
+     太さは3種類（ふつう・中くらい・太字）だけに絞ってあります。
+     読み込みが終わるまでは、端末にもともと入っている書体で表示されます。 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+
 <style>
 /* =========================================================
    色（ここを変えれば全体の色が変わります）
@@ -2151,6 +2158,89 @@ html{ font-size:17.5px; }
    ========================================================= */
 .section .h2 + .lede, .section .lede{ max-width:42em; }
 .sub-h + .sub-lede{ max-width:42em; }
+
+/* =========================================================
+   2026-12-18　上の帯を「メニュー」ボタン（三本線）にまとめました
+   ・これまではパソコン（1420px以上）だけ横に並べていましたが、
+     どの画面幅でも「メニュー」ボタンを押して開く形にそろえました。
+   ・横に並べる必要がなくなったので、文字を大きくしています。
+   このかたまりを消せば、元の横並びに戻ります。
+   ========================================================= */
+
+/* 「メニュー」ボタンを、いつでも出します */
+.gnav__toggle{ display:inline-flex; }
+
+/* リンクの一覧は、ふだんは閉じておき、押したときだけ下に開きます */
+.gnav__list{
+  display:none;
+  position:absolute; right:0; top:calc(100% + 10px);
+  width:min(340px, calc(100vw - 32px));
+  flex-direction:column; align-items:stretch; gap:0;
+  background:var(--white); border:1px solid var(--line); border-radius:12px;
+  box-shadow:0 12px 32px rgba(31,39,35,.16); padding:8px; z-index:70;
+}
+.gnav.is-open .gnav__list{ display:flex; }
+
+/* 開いたときの、ひとつひとつのリンク */
+.gnav__a{
+  display:flex; flex-direction:column; align-items:flex-start; gap:.15em;
+  padding:14px 15px; border-radius:8px;
+  font-size:1rem; white-space:normal;
+}
+.gnav__a small{ display:block; font-size:.82rem; font-weight:400; color:var(--ink-soft); }
+.gnav__ttl{ white-space:normal; }
+.gnav__sponly{ display:block; }
+.gnav__a--cta{
+  display:flex; flex-direction:row; align-items:center; justify-content:center; gap:.5em;
+  background:var(--accent); color:#fff; border-radius:8px;
+  padding:16px 14px; font-size:1.05rem; margin-bottom:4px;
+}
+.gnav__a--cta:hover{ background:var(--accent-dark); color:#fff; }
+.gnav__a--cta svg{ width:19px; height:19px; flex:none; }
+.gnav__a--recruit{
+  border:none; border-top:1px solid var(--line); border-radius:0;
+  margin:5px 0 0; padding-top:17px;
+}
+.gnav__a--recruit:hover{ background:var(--leaf-soft); color:var(--accent-dark); }
+
+/* 帯にいつも出ている2つのボタンを、大きく読みやすく */
+.gnav__toggle{
+  font-size:.92rem; padding:11px 17px; min-height:46px; gap:10px;
+  border-color:var(--accent); color:var(--accent-dark);
+}
+.gnav__bars{ width:20px; height:15px; }
+.gnav__bars span{ height:2.4px; }
+.gnav__bars span:nth-child(2){ top:6.3px; }
+.gnav__bars span:nth-child(3){ top:12.6px; }
+.gnav.is-open .gnav__bars span:nth-child(1){ transform:translateY(6.3px) rotate(45deg); }
+.gnav.is-open .gnav__bars span:nth-child(3){ transform:translateY(-6.3px) rotate(-45deg); }
+.gnav__cta{ font-size:.92rem; padding:11px 19px; min-height:46px; }
+.gnav__cta svg{ width:17px; height:17px; }
+.gnav{ gap:10px; }
+
+/* 施設名と法人名も、すこし大きく */
+.header .facility{ font-size:1.42rem; }
+.header .group{ font-size:.9rem; }
+
+/* 細い画面では、これまでどおり絵だけにして場所を節約します */
+@media (max-width:520px){
+  .gnav__togtxt{ display:none; }
+  .gnav__toggle{ padding:11px 13px; }
+  .gnav__ctatxt{ display:none; }
+  .gnav__cta{ padding:11px 14px; }
+  .gnav{ gap:7px; }
+  .header .facility{ font-size:1.05rem; }
+  .header .group{ font-size:.74rem; }
+}
+
+/* =========================================================
+   2026-12-18　本文の書体を「Noto Sans JP」にしました
+   見出しは明朝のままです。<head> の読み込みの1行とセットです。
+   ========================================================= */
+body{
+  font-family:"Noto Sans JP", "Noto Sans CJK JP", system-ui, -apple-system,
+              "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+}
 
 </style>
 </head>

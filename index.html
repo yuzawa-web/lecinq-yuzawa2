@@ -2336,6 +2336,15 @@ html{ font-size:17.5px; }
 }
 .team-all .tags li{ background:transparent; border:0; }
 
+/* =========================================================
+   2026-12-18　本文の一行の長さを、見出しより短くならないように
+   本文の折り返しが見出しより手前で終わって、不格好に見えていました。
+   一行の文字数を 34字 → 42字 に広げています。
+   （日本語は40〜45字くらいがいちばん読みやすい範囲です）
+   ========================================================= */
+.section .h2 + .lede, .section .lede{ max-width:42em; }
+.sub-h + .sub-lede{ max-width:42em; }
+
 </style>
 </head>
 
@@ -2486,7 +2495,7 @@ html{ font-size:17.5px; }
 <section class="section section--flow" aria-labelledby="services-title">
   <div class="wrap">
     <h2 class="h2" id="services-title"><span>おうちに帰るまで、</span><span>帰ってからも</span></h2>
-    <p class="lede lede--flow">ル・サンク湯澤は、<strong>介護老人保健施設（在宅強化型）</strong>・<strong>通所リハビリテーション</strong>・<strong>訪問リハビリステーション くるみ</strong>の3つを、同じ建物で運営しています。入所・リハビリ・在宅支援・再入所まで、多職種と博滇会グループの連携で、<strong><span class="nb">「おうちに帰る」までも、</span><span class="nb">「帰ってから」も、</span></strong>私たちが応援します。</p>
+    <p class="lede lede--flow">ル・サンク湯澤は、<strong>介護老人保健施設（在宅強化型）</strong>・<strong>通所リハビリテーション</strong>・<strong>訪問リハビリステーション くるみ</strong>の3つを、同じ建物で運営しています。入所・リハビリ・在宅支援・再入所まで、多職種と博滇会グループの連携で、<strong><span class="nb">「おうちに帰る」</span>までも、<span class="nb">「帰ってから」</span>も、</strong>私たちが応援します。</p>
 
     <ul class="tags">
       <li>医療対応</li>

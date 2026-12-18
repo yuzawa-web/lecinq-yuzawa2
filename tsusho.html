@@ -2242,6 +2242,32 @@ body{
               "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
 }
 
+/* =========================================================
+   2026-12-18　上の帯に、いつも見えるリンクを足しました
+   ・パソコン（1180px以上）：3つのリンクが帯に並び、
+     そのとなりに「≡ メニュー」ボタンも出ます（両方見えます）。
+   ・それより細い画面：リンクは隠れ、「メニュー」ボタンだけになります。
+   帯は場所がかぎられるので、リンクの文字は短くしてあります
+   （メニューを開くと、くわしい説明つきで出ます）。
+   ========================================================= */
+.gnav__bar{
+  display:none; list-style:none; margin:0; padding:0;
+  align-items:center; gap:2px;
+}
+@media (min-width:1180px){
+  .gnav__bar{ display:flex; }
+}
+.gnav__barlink{
+  display:inline-flex; align-items:center; white-space:nowrap;
+  padding:10px 13px; border-radius:8px;
+  font-size:.88rem; font-weight:700; line-height:1.4;
+  color:var(--accent-dark); text-decoration:none;
+  transition: background-color .18s ease, color .18s ease;
+}
+.gnav__barlink:hover{ background:var(--leaf-soft); }
+.gnav__barlink:focus-visible{ outline:3px solid var(--accent-dark); outline-offset:2px; }
+.gnav__barlink .gnav__mark{ width:13px; height:13px; margin-left:.3em; }
+
 </style>
 </head>
 
@@ -2326,6 +2352,16 @@ body{
 
     <!-- ▼差し替え②：問い合わせページのアドレス（上の帯のお問い合わせボタン）
          btn-visit-header は押された回数を数えるための印です（消さないでください） -->
+    <!-- ▼上の帯に、いつも出ているリンク（パソコンのとき）。2026-12-18 追加
+         ハンバーガーの「メニュー」ボタンは、これとは別に右どなりに出ます。
+         btn-head-… の印は、押された回数を数えるために使っています（消さないでください）。 -->
+    <ul class="gnav__bar">
+      <li><a class="gnav__barlink" id="btn-head-roken" href="roken.html">介護老人保健施設</a></li>
+      <li><a class="gnav__barlink" id="btn-head-tsusho" href="tsusho.html">通所リハビリ</a></li>
+      <li><a class="gnav__barlink" id="btn-head-homon" href="https://hakushinkai.jp/facilities/home_visit_rihabili/"
+             target="_blank" rel="noopener">訪問リハビリ くるみ<span class="gnav__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span></a></li>
+    </ul>
+
     <a class="gnav__cta" id="btn-visit-header" href="https://hakushinkai.jp/contact/">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       <span class="gnav__ctatxt">見学・ご相談</span>

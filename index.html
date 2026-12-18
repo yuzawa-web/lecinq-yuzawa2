@@ -2306,6 +2306,17 @@ html{ font-size:17.5px; }
   font-weight:600; letter-spacing:.05em;
 }
 
+/* =========================================================
+   2026-12-18　保育園との交流の写真
+   実際に撮影された写真（たて向き）に差し替えたので、
+   2枚ならびの「たて長」にしています。
+   ========================================================= */
+.photos--kids{ grid-template-columns:repeat(2, 1fr); gap:18px; max-width:760px; }
+.photos--kids img{ aspect-ratio:3/4; }
+@media (max-width:760px){
+  .photos--kids{ grid-template-columns:repeat(2, 1fr); gap:12px; }
+}
+
 </style>
 </head>
 
@@ -2815,23 +2826,19 @@ html{ font-size:17.5px; }
     <h3 class="tag-h"><span class="tag-h__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S3.8 15.2 3.8 9.9A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 8.2 2.3c0 5.3-8.2 10.6-8.2 10.6z"/></svg></span><span class="tag-h__txt">施設内の保育園との交流</span></h3>
     <p class="lede">ル・サンク湯澤の中には、<strong>もみじナースリー</strong>という保育園があります。同じ建物のこどもたちと交流する機会を、<strong>定期的に</strong>設けています。子どもたちとの交流を通して、日々の楽しみや心の活性化につながる時間を大切にしています。</p>
 
-    <ul class="photos">
+    <!-- ▼2026-12-18：実際に撮影された写真に差し替えました（2枚）。
+         3枚目（「またね」と手をふる場面）は、写真がそろったら戻せます。 -->
+    <ul class="photos photos--kids">
       <li class="photos__item">
         <figure>
-          <img src="kids-1.jpg" alt="こどもたちと過ごすようす" width="640" height="640" loading="lazy">
+          <img src="kids-1.jpg" alt="入所されている方が、保育園のこどもとあいさつをしているところ" width="900" height="1200" loading="lazy">
           <figcaption>こどもたちが来る日は、いつもより少しにぎやかです</figcaption>
         </figure>
       </li>
       <li class="photos__item">
         <figure>
-          <img src="kids-2.jpg" alt="いっしょに手あそび" width="640" height="640" loading="lazy">
-          <figcaption>いっしょに、手あそび</figcaption>
-        </figure>
-      </li>
-      <li class="photos__item">
-        <figure>
-          <img src="kids-3.jpg" alt="手をふって見送るようす" width="640" height="640" loading="lazy">
-          <figcaption>「またね」と手をふって</figcaption>
+          <img src="kids-2.jpg" alt="こどもたちが、手づくりの作品を見せにきたところ" width="900" height="1200" loading="lazy">
+          <figcaption>つくったものを、見せにきてくれました</figcaption>
         </figure>
       </li>
     </ul>

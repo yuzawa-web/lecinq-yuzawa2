@@ -2477,6 +2477,48 @@ body > .header{
   :target, [id]{ scroll-margin-top:78px; }
 }
 
+/* =========================================================
+   2026-12-21　上の帯の調整
+   ・帯のリンクの文字を大きく、間かくを広く
+   ・「見学・ご相談」のとなりに「採用情報」ボタンを追加
+   ・メニューの中に「博滇会グループ公式サイトへ」を追加
+   帯に並べる数が増えたので、横に並べはじめる幅を 1180px → 1320px にしています。
+   ========================================================= */
+.gnav__bar{ display:none; gap:16px; }
+@media (min-width:1280px){
+  .gnav__bar{ display:flex; }
+}
+@media (max-width:1279px){
+  /* 細い画面では、帯のリンクと「採用情報」は隠れて、メニューの中に入ります */
+  .gnav__bar{ display:none; }
+  .gnav__cta--recruit{ display:none; }
+}
+.gnav__barlink{
+  font-size:1rem; letter-spacing:.02em;
+  padding:11px 9px;
+  border-radius:8px;
+}
+.gnav__barlink .gnav__mark{ width:14px; height:14px; margin-left:.35em; }
+
+/* 帯の「採用情報」ボタン（線だけの、落ち着いた見た目） */
+.gnav__cta--recruit{
+  background:var(--white); color:var(--accent-dark);
+  border:2px solid var(--accent);
+}
+.gnav__cta--recruit:hover{ background:var(--leaf-soft); border-color:var(--accent); color:var(--accent-dark); }
+
+/* メニューの中の「博滇会グループ公式サイトへ」 */
+.gnav__a--group{
+  border-top:1px solid var(--line); border-radius:0;
+  margin:5px 0 0; padding-top:17px;
+}
+.gnav__a--group:hover{ background:var(--leaf-soft); color:var(--accent-dark); }
+
+/* 帯に並ぶ数が増えたので、ボタンの横余白を少しだけ詰めています */
+.gnav{ gap:9px; }
+.gnav__cta{ padding:11px 16px; }
+.gnav__toggle{ padding:11px 15px; }
+
 </style>
 </head>
 
@@ -2549,6 +2591,15 @@ body > .header{
           <span class="gnav__ttl">採用情報</span>
         </a>
       </li>
+      <li>
+        <!-- 博滇会グループの公式サイトへ（2026-12-21 追加）
+             btn-nav-group は、押された回数を数えるための印です（消さないでください）。 -->
+        <a class="gnav__a gnav__a--group" id="btn-nav-group" href="https://hakushinkai.jp/"
+           target="_blank" rel="noopener">
+          <span class="gnav__ttl">博滇会グループ公式サイトへ<span class="gnav__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span></span>
+          <small>グループ全体のご案内です</small>
+        </a>
+      </li>
     </ul>
 
     <!-- ▼差し替え②：問い合わせページのアドレス（上の帯のお問い合わせボタン）
@@ -2560,8 +2611,15 @@ body > .header{
       <li><a class="gnav__barlink" id="btn-head-roken" href="roken.html">介護老人保健施設</a></li>
       <li><a class="gnav__barlink" id="btn-head-tsusho" href="tsusho.html">通所リハビリ</a></li>
       <li><a class="gnav__barlink" id="btn-head-homon" href="https://hakushinkai.jp/facilities/home_visit_rihabili/"
-             target="_blank" rel="noopener">訪問リハビリ くるみ<span class="gnav__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span></a></li>
+             target="_blank" rel="noopener">訪問リハビリ<span class="gnav__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span></a></li>
     </ul>
+
+    <!-- ▼上の帯の「採用情報」ボタン（パソコンのとき）。2026-12-21 追加
+         btn-head-recruit は、押された回数を数えるための印です（消さないでください）。
+         うしろの「?utm_...」も、どこから応募につながったかを数えるための印です。 -->
+    <a class="gnav__cta gnav__cta--recruit" id="btn-head-recruit"
+       href="https://arwrk.net/recruit/hakushinkai?utm_source=lecinq&amp;utm_medium=site&amp;utm_campaign=recruit"
+       target="_blank" rel="noopener">採用情報</a>
 
     <a class="gnav__cta" id="btn-visit-header" href="https://hakushinkai.jp/contact/">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -2794,11 +2852,11 @@ body > .header{
               <ul class="feat">
             <li>
               <span class="feat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16.5 6.5a3 3 0 0 1 0 5.6"/><path d="M18 20a5.6 5.6 0 0 0-2.2-4.4"/></svg></span>
-              <div><h4>ご家族の休息（レスパイト）に</h4><p>通院・お仕事・気分転換に。ご家族が休むことは、介護を続ける力になります。</p></div>
+              <div><h4>ご家族の休息（レスパイト）に</h4><p>冠婚葬祭や急なご用事だけでなく、介護者の休息（レスパイト）目的でのご利用も可能です。</p></div>
             </li>
             <li>
               <span class="feat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V8"/><path d="M3 13h18v5"/><path d="M21 18v-4a3 3 0 0 0-3-3H9"/><circle cx="6.5" cy="10.5" r="1.8"/></svg></span>
-              <div><h4>入所前のお試しに</h4><p>先に生活のリズムを体験できるので、そのあとの入所がスムーズに進みます。</p></div>
+              <div><h4>入所前のお試しに</h4><p>入所される前に、ル・サンク湯澤での生活のリズムを体験いただくことができます。</p></div>
             </li>
             <li>
               <span class="feat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="1.8"/><path d="M12 8l-2 5 3 2 1 6"/><path d="M10 13l-3 2-1 5"/><path d="M14 9l3 2"/></svg></span>
@@ -2869,7 +2927,7 @@ body > .header{
       <article class="card">
         <figure class="card__photo">
           <!-- ▼差し替え：本番の写真に差し替えてください（いまは仮の画像です） -->
-          <img src="svc-homon.jpg" alt="ル・サンク湯澤の建物。訪問リハビリステーション くるみは、この中にあります" width="960" height="640" loading="lazy">
+          <img src="svc-homon.jpg" alt="職員が、ご自宅の玄関でインターホンを押しているところ" width="960" height="640" loading="lazy">
         </figure>
         <h3>訪問リハビリテーション<span class="badge badge--soft">ル・サンク湯澤内</span></h3>
         <p class="card__ident">訪問リハビリステーション くるみ</p>
@@ -3026,13 +3084,13 @@ body > .header{
       <li class="photos__item">
         <figure>
           <img src="robo-2.jpg" alt="リハビリ台と平行棒" width="960" height="960" loading="lazy">
-          <figcaption>平行棒とリハビリ台。くり返し練習できます</figcaption>
+          <figcaption>平行棒とリハビリ台。</figcaption>
         </figure>
       </li>
       <li class="photos__item">
         <figure>
           <img src="robo-3.jpg" alt="歩行トレーニングロボット" width="960" height="960" loading="lazy">
-          <figcaption>歩行トレーニングロボット。安心して歩く練習ができます</figcaption>
+          <figcaption>歩行トレーニングロボットを導入しています。</figcaption>
         </figure>
       </li>
     </ul>

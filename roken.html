@@ -2297,6 +2297,48 @@ body > .header{
   :target, [id]{ scroll-margin-top:78px; }
 }
 
+/* =========================================================
+   2026-12-21　上の帯の調整
+   ・帯のリンクの文字を大きく、間かくを広く
+   ・「見学・ご相談」のとなりに「採用情報」ボタンを追加
+   ・メニューの中に「博滇会グループ公式サイトへ」を追加
+   帯に並べる数が増えたので、横に並べはじめる幅を 1180px → 1320px にしています。
+   ========================================================= */
+.gnav__bar{ display:none; gap:16px; }
+@media (min-width:1280px){
+  .gnav__bar{ display:flex; }
+}
+@media (max-width:1279px){
+  /* 細い画面では、帯のリンクと「採用情報」は隠れて、メニューの中に入ります */
+  .gnav__bar{ display:none; }
+  .gnav__cta--recruit{ display:none; }
+}
+.gnav__barlink{
+  font-size:1rem; letter-spacing:.02em;
+  padding:11px 9px;
+  border-radius:8px;
+}
+.gnav__barlink .gnav__mark{ width:14px; height:14px; margin-left:.35em; }
+
+/* 帯の「採用情報」ボタン（線だけの、落ち着いた見た目） */
+.gnav__cta--recruit{
+  background:var(--white); color:var(--accent-dark);
+  border:2px solid var(--accent);
+}
+.gnav__cta--recruit:hover{ background:var(--leaf-soft); border-color:var(--accent); color:var(--accent-dark); }
+
+/* メニューの中の「博滇会グループ公式サイトへ」 */
+.gnav__a--group{
+  border-top:1px solid var(--line); border-radius:0;
+  margin:5px 0 0; padding-top:17px;
+}
+.gnav__a--group:hover{ background:var(--leaf-soft); color:var(--accent-dark); }
+
+/* 帯に並ぶ数が増えたので、ボタンの横余白を少しだけ詰めています */
+.gnav{ gap:9px; }
+.gnav__cta{ padding:11px 16px; }
+.gnav__toggle{ padding:11px 15px; }
+
 </style>
 </head>
 
@@ -2377,6 +2419,15 @@ body > .header{
           <span class="gnav__ttl">採用情報</span>
         </a>
       </li>
+      <li>
+        <!-- 博滇会グループの公式サイトへ（2026-12-21 追加）
+             btn-nav-group は、押された回数を数えるための印です（消さないでください）。 -->
+        <a class="gnav__a gnav__a--group" id="btn-nav-group" href="https://hakushinkai.jp/"
+           target="_blank" rel="noopener">
+          <span class="gnav__ttl">博滇会グループ公式サイトへ<span class="gnav__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span></span>
+          <small>グループ全体のご案内です</small>
+        </a>
+      </li>
     </ul>
 
     <!-- ▼差し替え②：問い合わせページのアドレス（上の帯のお問い合わせボタン）
@@ -2388,8 +2439,15 @@ body > .header{
       <li><a class="gnav__barlink" id="btn-head-roken" href="roken.html">介護老人保健施設</a></li>
       <li><a class="gnav__barlink" id="btn-head-tsusho" href="tsusho.html">通所リハビリ</a></li>
       <li><a class="gnav__barlink" id="btn-head-homon" href="https://hakushinkai.jp/facilities/home_visit_rihabili/"
-             target="_blank" rel="noopener">訪問リハビリ くるみ<span class="gnav__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span></a></li>
+             target="_blank" rel="noopener">訪問リハビリ<span class="gnav__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span></a></li>
     </ul>
+
+    <!-- ▼上の帯の「採用情報」ボタン（パソコンのとき）。2026-12-21 追加
+         btn-head-recruit は、押された回数を数えるための印です（消さないでください）。
+         うしろの「?utm_...」も、どこから応募につながったかを数えるための印です。 -->
+    <a class="gnav__cta gnav__cta--recruit" id="btn-head-recruit"
+       href="https://arwrk.net/recruit/hakushinkai?utm_source=lecinq&amp;utm_medium=site&amp;utm_campaign=recruit"
+       target="_blank" rel="noopener">採用情報</a>
 
     <a class="gnav__cta" id="btn-visit-header" href="https://hakushinkai.jp/contact/">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -2535,7 +2593,6 @@ body > .header{
         <span class="t">7:00</span>
         <div class="w">
           <span class="wt">起床・身じたく</span>
-          <small>洗顔や着がえのお手伝いをします</small>
         </div>
         <figure class="tlpic">
           <img src="day-1-morning.jpg" alt="朝、起きて身支度をする様子" width="640" height="480" loading="lazy">
@@ -2593,7 +2650,6 @@ body > .header{
         </div>
         <figure class="tlpic">
           <img src="day-5-room.jpg" alt="居室のようす" width="640" height="480" loading="lazy">
-          <figcaption>お部屋で、おやすみなさい</figcaption>
         </figure>
       </li>
     </ol>
@@ -2607,8 +2663,8 @@ body > .header{
     <h2 class="h2" data-no="04" data-label="ショートステイ" id="short-title">短期間でもご利用いただけます。</h2>
     <p class="lede">医療管理のもとで、リハビリ・介護・生活支援を短い期間だけ受けていただけます。安全な環境で過ごしながら、必要な支援を受けられるのが特徴です。</p>
     <ul class="steps">
-      <li><span class="no">1</span><div><h3>ご家族の休息（レスパイト）に</h3><p>通院・お仕事・気分転換に。ご家族が休むことは、介護を続ける力になります。</p></div></li>
-      <li><span class="no">2</span><div><h3>入所前のお試しに</h3><p>先に生活のリズムを体験できるので、そのあとの入所がスムーズに進みます。</p></div></li>
+      <li><span class="no">1</span><div><h3>ご家族の休息（レスパイト）に</h3><p>冠婚葬祭や急なご用事だけでなく、介護者の休息（レスパイト）目的でのご利用も可能です。</p></div></li>
+      <li><span class="no">2</span><div><h3>入所前のお試しに</h3><p>入所される前に、ル・サンク湯澤での生活のリズムを体験いただくことができます。</p></div></li>
       <li><span class="no">3</span><div><h3>特別養護老人ホームの待機中に</h3><p>入所を待つあいだの負担を軽くします。体調管理や生活の維持にもつながります。</p></div></li>
     </ul>
 

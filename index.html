@@ -2461,6 +2461,22 @@ body{
 .gnav__barlink:focus-visible{ outline:3px solid var(--accent-dark); outline-offset:2px; }
 .gnav__barlink .gnav__mark{ width:13px; height:13px; margin-left:.3em; }
 
+/* =========================================================
+   2026-12-18　上の帯を、スクロールしても画面の上に残します
+   どこまで読んでも「メニュー」と「見学・ご相談」が押せます。
+   ページ内のリンクで飛んだとき、見出しが帯の下に隠れないよう
+   少し余裕（scroll-margin-top）もとっています。
+   ========================================================= */
+body > .header{
+  position:sticky; top:0; z-index:60;
+  background:var(--white);
+  box-shadow:0 1px 0 var(--line), 0 6px 18px rgba(31,39,35,.06);
+}
+:target, [id]{ scroll-margin-top:96px; }
+@media (max-width:520px){
+  :target, [id]{ scroll-margin-top:78px; }
+}
+
 </style>
 </head>
 
@@ -2725,7 +2741,7 @@ body{
       <article class="card">
         <figure class="card__photo">
           <!-- ▼差し替え：本番の写真に差し替えてください（いまは仮の画像です） -->
-          <img src="svc-roken.jpg" alt="職員が、入所されている方に寄りそっているところ" width="960" height="640" loading="lazy">
+          <img src="svc-roken.jpg" alt="職員といっしょに、テーブルで制作活動をしているところ" width="960" height="640" loading="lazy">
         </figure>
         <h3>介護老人保健施設<span class="badge">在宅強化型</span></h3>
         <p>病院を退院されたあと、ご自宅での暮らしに戻るための時間を過ごしていただく場所です。医師・看護師・リハビリ職・介護職がチームで関わります。</p>
